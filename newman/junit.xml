@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Restful-Booker: smoke &amp; negative" tests="14" time="0.048">
+  <testsuite name="1. Smoke / Ping" id="d9d56fc1-ac7d-4275-9635-4972de8bbe83" timestamp="2027-01-02T03:18:01.169Z" tests="2" failures="0" errors="0" time="0.026">
+    <testcase name="Respons di bawah 3 detik" time="0.026" classname="1SmokePing"/>
+    <testcase name="Status 201" time="0.026" classname="1SmokePing"/>
+  </testsuite>
+  <testsuite name="1. Smoke / Login admin" id="023d793e-e509-4370-879b-1a268e4cf69d" timestamp="2027-01-02T03:18:01.169Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Respons di bawah 3 detik" time="0.002" classname="1SmokeLoginAdmin"/>
+    <testcase name="Status 200" time="0.002" classname="1SmokeLoginAdmin"/>
+    <testcase name="Token 15 karakter heksadesimal" time="0.002" classname="1SmokeLoginAdmin"/>
+  </testsuite>
+  <testsuite name="1. Smoke / Buat booking" id="5e0dd2fc-eb10-4e04-9bff-122ff4ec5cb4" timestamp="2027-01-02T03:18:01.169Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="Respons di bawah 3 detik" time="0.002" classname="1SmokeBuatBooking"/>
+    <testcase name="Status 200" time="0.002" classname="1SmokeBuatBooking"/>
+    <testcase name="Ada bookingid" time="0.002" classname="1SmokeBuatBooking"/>
+    <testcase name="Data tersimpan sesuai yang dikirim" time="0.002" classname="1SmokeBuatBooking"/>
+    <testcase name="Skema respons" time="0.002" classname="1SmokeBuatBooking"/>
+  </testsuite>
+  <testsuite name="1. Smoke / Baca booking" id="de9a1ce8-057f-4f9d-b35c-e5071341dd63" timestamp="2027-01-02T03:18:01.169Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Respons di bawah 3 detik" time="0.002" classname="1SmokeBacaBooking"/>
+    <testcase name="Status 200" time="0.002" classname="1SmokeBacaBooking"/>
+    <testcase name="Nama sesuai" time="0.002" classname="1SmokeBacaBooking"/>
+  </testsuite>
+  <testsuite name="1. Smoke / Cari booking berdasarkan nama" id="2f7d215f-93f0-4538-b28b-850f6c0faba6" timestamp="2027-01-02T03:18:01.169Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Respons di bawah 3 detik" time="0.002" classname="1SmokeCariBookingBerdasarkanNama"/>
+    <testcase name="Status 200" time="0.002" classname="1SmokeCariBookingBerdasarkanNama"/>
+    <testcase name="Booking yang dibuat ditemukan" time="0.002" classname="1SmokeCariBookingBerdasarkanNama"/>
+  </testsuite>
+  <testsuite name="1. Smoke / Ubah booking (token)" id="354c3759-bd73-4216-8c05-63a2636d13d9" timestamp="2027-01-02T03:18:01.169Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Respons di bawah 3 detik" time="0.002" classname="1SmokeUbahBookingToken"/>
+    <testcase name="Status 200" time="0.002" classname="1SmokeUbahBookingToken"/>
+    <testcase name="Nilai berubah" time="0.002" classname="1SmokeUbahBookingToken"/>
+  </testsuite>
+  <testsuite name="1. Smoke / Ubah sebagian (basic auth)" id="3a053a0f-c99f-46b3-96fe-9c059c783968" timestamp="2027-01-02T03:18:01.169Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Respons di bawah 3 detik" time="0.002" classname="1SmokeUbahSebagianBasicAuth"/>
+    <testcase name="Status 200" time="0.002" classname="1SmokeUbahSebagianBasicAuth"/>
+    <testcase name="Hanya additionalneeds yang berubah" time="0.002" classname="1SmokeUbahSebagianBasicAuth"/>
+  </testsuite>
+  <testsuite name="1. Smoke / Hapus booking" id="676b7a33-9412-43db-bd2b-74e7348aa98c" timestamp="2027-01-02T03:18:01.169Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="Respons di bawah 3 detik" time="0.001" classname="1SmokeHapusBooking"/>
+    <testcase name="Booking terhapus (201, lihat BUG-13)" time="0.001" classname="1SmokeHapusBooking"/>
+  </testsuite>
+  <testsuite name="1. Smoke / Baca booking yang sudah dihapus" id="1bedcd5b-b530-4bbb-bf00-90c024c09a03" timestamp="2027-01-02T03:18:01.169Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Respons di bawah 3 detik" time="0.002" classname="1SmokeBacaBookingYangSudahDihapus"/>
+    <testcase name="Status 404" time="0.002" classname="1SmokeBacaBookingYangSudahDihapus"/>
+  </testsuite>
+  <testsuite name="2. Negative / [BUG-09] Login dengan kata sandi salah" id="32dd1439-97ad-4551-ae1d-eedab00d7f6a" timestamp="2027-01-02T03:18:01.169Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Respons di bawah 3 detik" time="0.002" classname="2NegativeBug09LoginDenganKataSandiSalah"/>
+    <testcase name="Tidak memberi token" time="0.002" classname="2NegativeBug09LoginDenganKataSandiSalah"/>
+    <testcase name="Alasan: Bad credentials" time="0.002" classname="2NegativeBug09LoginDenganKataSandiSalah"/>
+    <testcase name="Status saat ini 200 (lihat BUG-09)" time="0.002" classname="2NegativeBug09LoginDenganKataSandiSalah"/>
+  </testsuite>
+  <testsuite name="2. Negative / Ubah tanpa login" id="ebb358b0-dcf5-4e30-88fa-7252a87e484b" timestamp="2027-01-02T03:18:01.169Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="Respons di bawah 3 detik" time="0.001" classname="2NegativeUbahTanpaLogin"/>
+    <testcase name="Status 403" time="0.001" classname="2NegativeUbahTanpaLogin"/>
+  </testsuite>
+  <testsuite name="2. Negative / Hapus dengan token palsu" id="08580eb5-0773-4e9e-9c3d-3305199556ef" timestamp="2027-01-02T03:18:01.169Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="Respons di bawah 3 detik" time="0.001" classname="2NegativeHapusDenganTokenPalsu"/>
+    <testcase name="Status 403" time="0.001" classname="2NegativeHapusDenganTokenPalsu"/>
+  </testsuite>
+  <testsuite name="2. Negative / [BUG-10] Buat booking tanpa lastname" id="3376dfbd-ceb3-460d-b923-f6b6dbb45e49" timestamp="2027-01-02T03:18:01.169Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Respons di bawah 3 detik" time="0.002" classname="2NegativeBug10BuatBookingTanpaLastname"/>
+    <testcase name="Ditolak" time="0.002" classname="2NegativeBug10BuatBookingTanpaLastname"/>
+    <testcase name="Status saat ini 500 (lihat BUG-10)" time="0.002" classname="2NegativeBug10BuatBookingTanpaLastname"/>
+  </testsuite>
+  <testsuite name="2. Negative / Format respons tidak didukung" id="39ddd22c-74dd-47e5-aee8-44c3684091bc" timestamp="2027-01-02T03:18:01.169Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="Respons di bawah 3 detik" time="0.001" classname="2NegativeFormatResponsTidakDidukung"/>
+    <testcase name="Status 418 (terdokumentasi)" time="0.001" classname="2NegativeFormatResponsTidakDidukung"/>
+  </testsuite>
+</testsuites>
